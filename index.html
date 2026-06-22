@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ByRadii · VetCare · Plantilla Veterinaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   BYRADII · PLANTILLA VETERINARIA
+   ═══════════════════════════════════════════════ */
+:root {
+  --byradii-gold:#C9A84C; --byradii-gold-light:#F5EDD6;
+  --font:'Inter',-apple-system,sans-serif;
+  --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+  --fs-title:22px; --fs-service:16px; --fs-body:14px; --fs-btn:15px; --fs-micro:12px;
+  /* BLOQUES */
+  --b1-from:#FFFFFF; --b1-to:#F4F4F2;
+  --b2-from:#E8F9FF; --b2-to:#FFFFFF;   /* Medicina General */
+  --b3-from:#EDE8FA; --b3-to:#FFFFFF;   /* Especialidades */
+  --b4-from:#E6F4EE; --b4-to:#FFFFFF;   /* Orientación */
+  --b5-from:#FBF0EC; --b5-to:#FFFFFF;   /* Gestión */
+  --b6-from:#E4F2F7; --b6-to:#FFFFFF;   /* Derivaciones */
+  --b7-from:#F5F0E8; --b7-to:#FFFFFF;   /* Referidos */
+  --b8-from:#F5EAEA; --b8-to:#FFFFFF;   /* Urgencias */
+  /* AZUL CLÍNICO */
+  --az-100:#E8F4FA; --az-300:#C5DCF0; --az-500:#5B9DC9; --az-700:#2E6E9E; --az-900:#1A4F7A;
+  /* SEMÁFORO */
+  --urg-alta:#9B2335; --urg-alta-bg:#F5EAEA;
+  --urg-media:#C8860A; --urg-media-bg:#FDF3E3;
+  --urg-baja:#4A7C59; --urg-baja-bg:#E8F3EB;
+  /* DISPONIBILIDAD */
+  --disp-activo-from:#DCEEE5; --disp-activo-to:#FFFFFF;
+  --disp-ausente-from:#FDF2DC; --disp-ausente-to:#FFFFFF;
+  --disp-pasivo-from:#EDE8FA; --disp-pasivo-to:#FFFFFF;
+  /* SISTEMA */
+  --white:#FFFFFF; --gray-50:#F9FAFB; --gray-100:#F3F4F6; --gray-200:#E5E7EB;
+  --gray-400:#9CA3AF; --gray-600:#4B5563; --gray-800:#1F2937;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.07); --shadow-md:0 4px 16px rgba(0,0,0,0.09);
+  --radius:12px; --padding:20px;
+  --safe-bot:env(safe-area-inset-bottom,20px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{background:#F9FAFB;}
+body{font-family:var(--font);font-size:var(--fs-body);font-weight:var(--fw-regular);color:var(--gray-800);background:var(--gray-50);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+#screen-splash.active,#screen-login.active{display:flex;}
+
+/* ─── SPLASH ─── */
+#screen-splash{background:linear-gradient(160deg,#0A1628 0%,#0F2040 60%,#0A1628 100%);flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 30px;position:relative;overflow:hidden;}
+.splash-bg-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.15);}
+.splash-ring-1{width:320px;height:320px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.splash-ring-2{width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.splash-ring-3{width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.splash-logo-area{text-align:center;margin-bottom:32px;position:relative;z-index:2;animation:splashReveal 1.2s ease forwards;}
+@keyframes splashReveal{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+.splash-logo-placeholder{width:100px;height:100px;background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));border:1.5px solid rgba(201,168,76,0.4);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 20px;box-shadow:0 0 40px rgba(201,168,76,0.15);}
+.splash-clinic-name{font-size:26px;font-weight:var(--fw-bold);color:var(--white);letter-spacing:-0.5px;line-height:1.1;margin-bottom:6px;}
+.splash-slogan{font-size:var(--fs-micro);font-weight:var(--fw-light);color:rgba(255,255,255,0.55);letter-spacing:2px;text-transform:uppercase;}
+.splash-text-excellence{font-size:var(--fs-body);font-weight:var(--fw-regular);color:rgba(255,255,255,0.7);text-align:center;line-height:1.7;max-width:280px;margin-bottom:40px;position:relative;z-index:2;animation:splashReveal 1.4s ease forwards;}
+.splash-btn{width:100%;max-width:280px;background:linear-gradient(135deg,var(--byradii-gold),#A8893C);border:none;border-radius:50px;padding:16px 32px;font-family:var(--font);font-size:var(--fs-btn);font-weight:var(--fw-semibold);color:var(--white);cursor:pointer;letter-spacing:0.3px;box-shadow:0 8px 32px rgba(201,168,76,0.35);transition:all 0.25s;position:relative;z-index:2;animation:splashReveal 1.6s ease forwards;}
+.splash-btn:active{transform:scale(0.97);}
+.splash-powered{position:absolute;bottom:calc(30px + var(--safe-bot));font-size:10px;font-weight:var(--fw-light);color:rgba(255,255,255,0.3);letter-spacing:1px;z-index:2;}
+.splash-powered b{font-weight:var(--fw-bold);color:rgba(255,255,255,0.45);}
+
+/* ─── LOGIN ─── */
+#screen-login{background:linear-gradient(160deg,#0A1628 0%,#0F2040 60%,#0A1628 100%);flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;}
+.login-card{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px 24px;backdrop-filter:blur(20px);}
+.login-header{text-align:center;margin-bottom:28px;}
+.login-logo-mini{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05));border:1px solid rgba(201,168,76,0.35);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;}
+.login-title{font-size:20px;font-weight:var(--fw-bold);color:var(--white);margin-bottom:4px;}
+.login-sub{font-size:var(--fs-micro);color:rgba(255,255,255,0.5);font-weight:var(--fw-light);letter-spacing:0.5px;}
+.login-field{margin-bottom:14px;}
+.login-label{display:block;font-size:11px;font-weight:var(--fw-semibold);color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:7px;}
+.login-input{width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);outline:none;font-family:var(--font);font-size:var(--fs-body);color:var(--white);font-weight:var(--fw-regular);transition:border-color 0.2s;}
+.login-input::placeholder{color:rgba(255,255,255,0.3);}
+.login-input:focus{border-color:rgba(201,168,76,0.5);}
+.login-enter-btn{width:100%;margin-top:8px;background:linear-gradient(135deg,var(--byradii-gold),#A8893C);border:none;border-radius:50px;padding:15px;font-family:var(--font);font-size:var(--fs-btn);font-weight:var(--fw-semibold);color:var(--white);cursor:pointer;letter-spacing:0.3px;box-shadow:0 6px 24px rgba(201,168,76,0.3);transition:all 0.2s;}
+.login-enter-btn:active{transform:scale(0.98);}
+.login-recover{text-align:center;margin-top:16px;font-size:var(--fs-micro);color:rgba(255,255,255,0.4);font-weight:var(--fw-light);}
+.login-recover a{color:rgba(201,168,76,0.7);text-decoration:none;font-weight:var(--fw-medium);}
+.login-tech-phrase{text-align:center;margin-top:28px;font-size:11px;color:rgba(255,255,255,0.3);font-weight:var(--fw-light);line-height:1.6;font-style:italic;}
+.login-powered{text-align:center;margin-top:16px;font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:1px;}
+.login-powered b{font-weight:var(--fw-bold);color:rgba(255,255,255,0.35);}
+
+/* ─── APP ─── */
+#screen-app{padding-bottom:calc(80px + var(--safe-bot));}
+.app-header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--gray-100);box-shadow:var(--shadow-sm);padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.header-logo{display:flex;align-items:center;gap:10px;}
+.header-logo-box{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--byradii-gold-light),#EDD98A20);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.header-clinic-name{font-size:15px;font-weight:var(--fw-bold);color:var(--gray-800);line-height:1.1;}
+.header-clinic-esp{font-size:10px;font-weight:var(--fw-light);color:var(--gray-400);letter-spacing:0.3px;}
+.header-back-btn{background:none;border:none;cursor:pointer;font-size:22px;color:var(--gray-600);padding:4px;display:none;}
+
+/* PÓRTICOS */
+.portico{display:none;padding:16px 16px 8px;animation:fadeUp .28s ease;}
+.portico.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* FOOTER */
+.app-footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--white);border-top:1px solid var(--gray-100);padding:8px 0 calc(8px + var(--safe-bot));display:flex;z-index:200;box-shadow:0 -4px 20px rgba(0,0,0,0.07);}
+.footer-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px;border:none;background:none;font-family:var(--font);}
+.footer-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all 0.2s;}
+.footer-btn.active .footer-icon{background:var(--az-100);transform:scale(1.08);}
+.footer-label{font-size:10px;font-weight:var(--fw-medium);color:var(--gray-400);letter-spacing:0.2px;}
+.footer-btn.active .footer-label{color:var(--az-700);font-weight:var(--fw-semibold);}
+
+/* CAJA BASE */
+.caja{background:var(--white);border-radius:var(--radius);border:1px solid rgba(0,0,0,0.05);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:12px;}
+.caja-gradient-b2{background:linear-gradient(180deg,var(--b2-from) 0%,var(--b2-to) 100%);}
+.caja-gradient-b3{background:linear-gradient(180deg,var(--b3-from) 0%,var(--b3-to) 100%);}
+.caja-gradient-b4{background:linear-gradient(180deg,var(--b4-from) 0%,var(--b4-to) 100%);}
+.caja-gradient-b5{background:linear-gradient(180deg,var(--b5-from) 0%,var(--b5-to) 100%);}
+.caja-gradient-b6{background:linear-gradient(180deg,var(--b6-from) 0%,var(--b6-to) 100%);}
+.caja-gradient-b7{background:linear-gradient(180deg,var(--b7-from) 0%,var(--b7-to) 100%);}
+.caja-gradient-b8{background:linear-gradient(180deg,var(--b8-from) 0%,var(--b8-to) 100%);}
+.caja-inner{padding:var(--padding);}
+
+/* TIPOGRAFÍA */
+.t-titulo{font-size:var(--fs-title);font-weight:var(--fw-bold);color:var(--gray-800);line-height:1.2;}
+.t-servicio{font-size:var(--fs-service);font-weight:var(--fw-medium);color:var(--gray-800);}
+.t-body{font-size:var(--fs-body);font-weight:var(--fw-regular);color:var(--gray-600);line-height:1.65;}
+.t-micro{font-size:var(--fs-micro);font-weight:var(--fw-light);color:var(--gray-400);}
+.t-section{font-size:11px;font-weight:var(--fw-semibold);color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.t-section::after{content:'';flex:1;height:1px;background:var(--gray-100);}
+
+/* BOTONES */
+.btn-primary{width:100%;padding:14px 20px;background:linear-gradient(135deg,var(--az-700),var(--az-900));border:none;border-radius:50px;font-family:var(--font);font-size:var(--fs-btn);font-weight:var(--fw-semibold);color:var(--white);cursor:pointer;letter-spacing:0.2px;box-shadow:0 4px 16px rgba(46,110,158,0.25);transition:all 0.2s;}
+.btn-primary:active{transform:scale(0.98);}
+.btn-soft{padding:11px 18px;background:var(--az-100);border:1px solid var(--az-300);border-radius:50px;font-family:var(--font);font-size:var(--fs-micro);font-weight:var(--fw-semibold);color:var(--az-700);cursor:pointer;transition:all 0.2s;}
+.btn-soft:active{background:var(--az-300);}
+.btn-wa{position:fixed;bottom:calc(90px + var(--safe-bot));right:calc(50% - 205px);width:50px;height:50px;border-radius:50%;background:#25D366;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:150;box-shadow:0 4px 16px rgba(37,211,102,0.4);transition:transform 0.2s;}
+.btn-wa:active{transform:scale(0.94);}
+
+/* POWERED */
+.powered{text-align:center;padding:20px 0 8px;font-size:10px;font-weight:var(--fw-light);color:var(--gray-400);letter-spacing:1px;}
+.powered b{font-weight:var(--fw-bold);color:var(--gray-600);}
+
+/* ─── P1 DASHBOARD ─── */
+.dashboard-hero{background:linear-gradient(135deg,#0F2040 0%,#1A4F7A 100%);padding:24px 20px;color:var(--white);margin-bottom:12px;position:relative;overflow:hidden;}
+.dashboard-hero::after{content:'🐾';position:absolute;right:-10px;top:-10px;font-size:100px;opacity:0.07;}
+.dash-greeting{font-size:var(--fs-micro);font-weight:var(--fw-light);opacity:0.6;margin-bottom:4px;letter-spacing:1px;}
+.dash-name{font-size:22px;font-weight:var(--fw-bold);margin-bottom:4px;}
+.dash-rol{font-size:var(--fs-micro);font-weight:var(--fw-light);opacity:0.55;letter-spacing:0.5px;}
+.dash-alerts{display:flex;gap:8px;padding:0 16px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;}
+.dash-alerts::-webkit-scrollbar{display:none;}
+.dash-alert-chip{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;font-size:var(--fs-micro);font-weight:var(--fw-medium);cursor:pointer;}
+.chip-blue{background:var(--az-100);color:var(--az-700);border:1px solid var(--az-300);}
+.chip-amber{background:var(--urg-media-bg);color:var(--urg-media);border:1px solid #F0C060;}
+.chip-green{background:var(--urg-baja-bg);color:var(--urg-baja);border:1px solid #A0C8B0;}
+.dash-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:16px;}
+.dash-quick-card{background:var(--white);border-radius:var(--radius);padding:16px 14px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.2s;}
+.dash-quick-card:active{transform:scale(0.97);}
+.dqc-icon{font-size:22px;margin-bottom:8px;}
+.dqc-label{font-size:13px;font-weight:var(--fw-semibold);color:var(--gray-800);margin-bottom:2px;}
+.dqc-sub{font-size:var(--fs-micro);font-weight:var(--fw-light);color:var(--gray-400);}
+
+/* ─── URGENCIAS ─── */
+.urg-nivel{border-radius:var(--radius);padding:16px;margin-bottom:10px;cursor:pointer;border:1px solid transparent;transition:all 0.2s;display:flex;align-items:center;gap:14px;}
+.urg-alta{background:var(--urg-alta-bg);border-color:#E8B0B0;}
+.urg-media{background:var(--urg-media-bg);border-color:#F0D080;}
+.urg-baja{background:var(--urg-baja-bg);border-color:#A0C8B0;}
+.urg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.urg-alta .urg-dot{background:var(--urg-alta);}
+.urg-media .urg-dot{background:var(--urg-media);}
+.urg-baja .urg-dot{background:var(--urg-baja);}
+.urg-info{flex:1;}
+.urg-nivel-label{font-size:11px;font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.urg-alta .urg-nivel-label{color:var(--urg-alta);}
+.urg-media .urg-nivel-label{color:var(--urg-media);}
+.urg-baja .urg-nivel-label{color:var(--urg-baja);}
+.urg-desc{font-size:var(--fs-micro);color:var(--gray-600);font-weight:var(--fw-regular);}
+.urg-item-card{background:var(--white);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);}
+.urg-item-header{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.urg-item-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.urg-item-title{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);}
+.urg-item-sub{font-size:var(--fs-micro);color:var(--gray-400);font-weight:var(--fw-regular);}
+.urg-item-body{font-size:var(--fs-body);color:var(--gray-600);line-height:1.65;margin-bottom:10px;}
+.urg-alert-box{background:var(--urg-alta-bg);border-left:3px solid var(--urg-alta);border-radius:0 8px 8px 0;padding:10px 12px;font-size:var(--fs-micro);color:var(--urg-alta);font-weight:var(--fw-medium);line-height:1.55;}
+
+/* ─── SERVICIOS ─── */
+.serv-card{background:var(--white);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.2s;}
+.serv-card:active{transform:scale(0.98);}
+.serv-header{display:flex;align-items:flex-start;gap:12px;}
+.serv-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.serv-body{flex:1;}
+.serv-title{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);margin-bottom:3px;}
+.serv-desc{font-size:var(--fs-body);color:var(--gray-600);line-height:1.55;margin-bottom:8px;}
+.serv-tag{display:inline-block;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:var(--fw-semibold);letter-spacing:0.3px;}
+.serv-expand{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.serv-card.open .serv-expand{max-height:400px;border-top:1px solid var(--gray-100);padding-top:14px;margin-top:12px;}
+.serv-detail-row{display:flex;gap:8px;margin-bottom:8px;font-size:var(--fs-body);color:var(--gray-600);line-height:1.55;}
+.serv-detail-row span:first-child{flex-shrink:0;}
+
+/* PLAN SANITARIO */
+.plan-card{background:linear-gradient(135deg,var(--az-100),var(--white));border-radius:var(--radius);padding:20px;margin-bottom:12px;border:1px solid var(--az-300);}
+.plan-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.06);}
+.plan-row:last-child{border-bottom:none;}
+.plan-ico{width:36px;height:36px;border-radius:10px;background:var(--white);border:1px solid var(--az-300);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.plan-info{flex:1;}
+.plan-label{font-size:13px;font-weight:var(--fw-semibold);color:var(--gray-800);}
+.plan-date{font-size:var(--fs-micro);color:var(--gray-400);margin-top:1px;}
+.plan-badge{font-size:10px;font-weight:var(--fw-semibold);padding:3px 9px;border-radius:50px;}
+
+/* ─── ESPECIALIDADES GRID ─── */
+.esp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.esp-card{background:var(--white);border-radius:var(--radius);padding:16px 12px;text-align:center;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.2s;}
+.esp-card:active{transform:scale(0.95);}
+.esp-ico{font-size:28px;margin-bottom:8px;}
+.esp-name{font-size:13px;font-weight:var(--fw-semibold);color:var(--gray-800);line-height:1.2;}
+.esp-tag{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:50px;font-size:10px;font-weight:var(--fw-semibold);}
+
+/* ─── EDUCATIVO ─── */
+.sabias-card{background:var(--white);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);}
+.sabias-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sabias-ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sabias-pregunta{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);line-height:1.3;}
+.sabias-item{display:flex;gap:10px;margin-bottom:8px;}
+.sabias-item-label{font-size:11px;font-weight:var(--fw-semibold);color:var(--az-700);min-width:95px;letter-spacing:0.2px;}
+.sabias-item-val{font-size:var(--fs-body);color:var(--gray-600);line-height:1.55;flex:1;}
+.sabias-cta{margin-top:12px;padding-top:12px;border-top:1px solid var(--gray-100);font-size:var(--fs-micro);color:var(--az-500);font-weight:var(--fw-medium);}
+
+/* ─── ORIENTACIÓN ─── */
+.post-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px;}
+.post-tabs::-webkit-scrollbar{display:none;}
+.post-tab{flex:none;padding:8px 16px;border-radius:50px;font-family:var(--font);font-size:var(--fs-micro);font-weight:var(--fw-semibold);cursor:pointer;border:1.5px solid var(--gray-200);background:var(--white);color:var(--gray-600);transition:all 0.2s;white-space:nowrap;}
+.post-tab.active{background:var(--az-700);color:var(--white);border-color:var(--az-700);}
+.post-card{background:var(--white);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);}
+.post-sections{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.post-section{border-radius:10px;padding:12px;}
+.ps-normal{background:var(--urg-baja-bg);}
+.ps-hacer{background:var(--az-100);}
+.ps-evitar{background:var(--urg-media-bg);}
+.ps-llamar{background:var(--urg-alta-bg);}
+.ps-label{font-size:11px;font-weight:var(--fw-bold);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;}
+.ps-normal .ps-label{color:var(--urg-baja);}
+.ps-hacer .ps-label{color:var(--az-700);}
+.ps-evitar .ps-label{color:var(--urg-media);}
+.ps-llamar .ps-label{color:var(--urg-alta);}
+.ps-text{font-size:var(--fs-micro);color:var(--gray-600);line-height:1.6;}
+.higiene-card{background:linear-gradient(180deg,var(--b4-from),var(--b4-to));border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.04);}
+.higiene-paso{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.06);}
+.higiene-paso:last-child{border-bottom:none;}
+.higiene-num{width:28px;height:28px;border-radius:50%;background:var(--az-700);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:var(--fw-bold);flex-shrink:0;}
+.higiene-text{font-size:var(--fs-body);color:var(--gray-700);line-height:1.55;}
+
+/* FAQ */
+.faq-item{background:var(--white);border-radius:var(--radius);margin-bottom:8px;border:1.5px solid transparent;box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color 0.2s;}
+.faq-item.open{border-color:var(--az-300);}
+.faq-q{width:100%;background:none;border:none;padding:15px 16px;text-align:left;font-family:var(--font);font-size:var(--fs-body);font-weight:var(--fw-semibold);color:var(--gray-800);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.faq-q-ico{width:30px;height:30px;border-radius:8px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.faq-item.open .faq-q-ico{background:var(--az-100);}
+.faq-chev{width:22px;height:22px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gray-600);transition:all 0.3s;}
+.faq-item.open .faq-chev{background:var(--az-700);color:var(--white);transform:rotate(180deg);}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.faq-item.open .faq-ans{max-height:300px;}
+.faq-ans-inner{padding:12px 16px 16px 56px;font-size:var(--fs-body);color:var(--gray-600);line-height:1.7;border-top:1px solid var(--gray-100);}
+
+/* ─── TURNOS ─── */
+.turno-step{background:var(--white);border-radius:var(--radius);padding:18px 16px;margin-bottom:12px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);}
+.step-num{font-size:var(--fs-micro);font-weight:var(--fw-medium);color:var(--gray-400);letter-spacing:0.5px;margin-bottom:4px;}
+.step-title{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);margin-bottom:14px;}
+.motivo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.motivo-btn{padding:12px 10px;border-radius:10px;background:var(--gray-50);border:1.5px solid var(--gray-200);cursor:pointer;text-align:center;transition:all 0.2s;}
+.motivo-btn.selected{border-color:var(--az-500);background:var(--az-100);}
+.motivo-icon{font-size:20px;margin-bottom:5px;}
+.motivo-label{font-size:12px;font-weight:var(--fw-semibold);color:var(--gray-700);line-height:1.2;}
+.input-field{width:100%;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-family:var(--font);font-size:var(--fs-body);color:var(--gray-800);background:var(--gray-50);outline:none;margin-bottom:10px;transition:border-color 0.2s;}
+.input-field:focus{border-color:var(--az-500);background:var(--white);}
+.turno-confirm{text-align:center;font-size:var(--fs-micro);color:var(--gray-400);margin-top:10px;line-height:1.6;}
+
+/* ─── DERIVACIONES ─── */
+.deriv-card{background:linear-gradient(180deg,var(--b6-from),var(--b6-to));border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.05);box-shadow:var(--shadow-sm);}
+.deriv-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.deriv-avatar{width:46px;height:46px;border-radius:12px;background:var(--az-100);border:1.5px solid var(--az-300);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.deriv-name{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);}
+.deriv-esp{font-size:var(--fs-micro);color:var(--gray-500);font-weight:var(--fw-regular);margin-top:1px;}
+.disp-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:50px;font-size:11px;font-weight:var(--fw-semibold);}
+.disp-activo{background:linear-gradient(135deg,var(--disp-activo-from),var(--disp-activo-to));color:var(--urg-baja);border:1px solid #A0C8B0;}
+.disp-ausente{background:linear-gradient(135deg,var(--disp-ausente-from),var(--disp-ausente-to));color:var(--urg-media);border:1px solid #F0D080;}
+.disp-pasivo{background:linear-gradient(135deg,var(--disp-pasivo-from),var(--disp-pasivo-to));color:#6B4EA0;border:1px solid #C8B8E8;}
+.deriv-actions{display:flex;gap:8px;}
+.deriv-btn{flex:1;padding:10px;border-radius:50px;font-family:var(--font);font-size:12px;font-weight:var(--fw-semibold);cursor:pointer;transition:all 0.2s;border:1.5px solid var(--az-300);background:var(--white);color:var(--az-700);}
+.deriv-btn:active{background:var(--az-100);}
+.protocolo-banner{background:linear-gradient(135deg,#1A4F7A,#0F2040);border-radius:var(--radius);padding:16px;margin-bottom:12px;color:var(--white);}
+.proto-title{font-size:13px;font-weight:var(--fw-semibold);margin-bottom:8px;}
+.proto-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.proto-num{width:22px;height:22px;border-radius:50%;background:rgba(201,168,76,0.25);border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:var(--fw-bold);color:var(--byradii-gold);flex-shrink:0;}
+.proto-text{font-size:var(--fs-micro);color:rgba(255,255,255,0.75);line-height:1.55;}
+
+/* ─── INTERNOS ─── */
+.interno-card{background:linear-gradient(180deg,var(--b5-from),var(--b5-to));border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.05);box-shadow:var(--shadow-sm);}
+.interno-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.interno-avatar{width:44px;height:44px;border-radius:12px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.interno-nombre{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);}
+.interno-rol{font-size:var(--fs-micro);color:var(--gray-400);font-weight:var(--fw-regular);}
+.rol-badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:10px;font-weight:var(--fw-semibold);}
+.rol-titular{background:var(--byradii-gold-light);color:#8B6914;}
+.rol-secretaria{background:var(--az-100);color:var(--az-700);}
+.rol-auxiliar{background:var(--urg-baja-bg);color:var(--urg-baja);}
+
+/* ─── PACIENTES ─── */
+.paciente-card{background:var(--white);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);}
+.paciente-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.pac-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--az-100),var(--az-300));border:2px solid var(--az-300);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.pac-nombre{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);}
+.pac-codigo{font-size:var(--fs-micro);color:var(--gray-400);font-family:monospace;}
+.vip-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:50px;background:var(--byradii-gold-light);border:1px solid rgba(201,168,76,0.3);font-size:11px;font-weight:var(--fw-semibold);color:#8B6914;}
+.referido-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--byradii-gold),#A8893C);border:none;border-radius:50px;font-family:var(--font);font-size:var(--fs-btn);font-weight:var(--fw-semibold);color:var(--white);cursor:pointer;box-shadow:0 4px 16px rgba(201,168,76,0.3);transition:all 0.2s;margin-top:8px;}
+.referido-btn:active{transform:scale(0.98);}
+.membresia-card{background:linear-gradient(135deg,#0F2040,#1A4F7A);border-radius:var(--radius);padding:20px;margin-bottom:12px;color:var(--white);position:relative;overflow:hidden;}
+.memb-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,168,76,0.1);}
+.memb-ring-1{width:200px;height:200px;right:-60px;top:-60px;}
+.memb-ring-2{width:320px;height:320px;right:-120px;top:-120px;}
+.memb-nivel{font-size:10px;font-weight:var(--fw-semibold);letter-spacing:1.5px;text-transform:uppercase;color:var(--byradii-gold);margin-bottom:4px;}
+.memb-nombre{font-size:18px;font-weight:var(--fw-bold);margin-bottom:2px;}
+.memb-codigo{font-size:var(--fs-micro);color:rgba(255,255,255,0.45);font-family:monospace;}
+.memb-cert{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:50px;font-size:12px;font-weight:var(--fw-medium);color:rgba(255,255,255,0.8);}
+/* ─── PET SHOP ─── */
+.promo-scroller{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;}
+.promo-scroller::-webkit-scrollbar{display:none;}
+.promo-chip{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;font-size:var(--fs-micro);font-weight:var(--fw-semibold);white-space:nowrap;cursor:pointer;}
+.promo-chip-hot{background:#FFF0E6;color:#E65100;border:1px solid #FFBA80;}
+.promo-chip-new{background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7;}
+.promo-chip-low{background:var(--urg-alta-bg);color:var(--urg-alta);border:1px solid #FFAAAA;}
+.promo-chip-info{background:var(--az-100);color:var(--az-700);border:1px solid var(--az-300);}
+.promo-hero{background:linear-gradient(135deg,#E65100,#BF360C);border-radius:var(--radius);padding:20px;margin-bottom:12px;color:var(--white);position:relative;overflow:hidden;cursor:pointer;}
+.promo-hero::after{content:'🛍️';position:absolute;right:-8px;bottom:-12px;font-size:80px;opacity:0.1;}
+.promo-hero-badge{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:50px;padding:3px 12px;font-size:11px;font-weight:var(--fw-semibold);margin-bottom:8px;}
+.promo-hero-title{font-size:20px;font-weight:var(--fw-bold);margin-bottom:4px;line-height:1.2;}
+.promo-hero-sub{font-size:var(--fs-body);opacity:0.8;margin-bottom:14px;line-height:1.5;}
+.promo-hero-btn{display:inline-flex;align-items:center;gap:6px;background:var(--white);color:#E65100;border:none;border-radius:50px;padding:9px 18px;font-family:var(--font);font-size:12px;font-weight:var(--fw-bold);cursor:pointer;}
+.shop-cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.shop-cat{background:var(--white);border-radius:12px;padding:12px 6px;text-align:center;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.2s;}
+.shop-cat:active{transform:scale(0.94);}
+.shop-cat-ico{font-size:22px;margin-bottom:4px;}
+.shop-cat-label{font-size:10px;font-weight:var(--fw-semibold);color:var(--gray-600);line-height:1.2;}
+.product-card{background:var(--white);border-radius:var(--radius);padding:14px;margin-bottom:10px;border:1px solid var(--gray-100);box-shadow:var(--shadow-sm);display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:all 0.2s;}
+.product-card:active{transform:scale(0.98);}
+.product-img{width:60px;height:60px;border-radius:10px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.product-body{flex:1;}
+.product-name{font-size:13px;font-weight:var(--fw-semibold);color:var(--gray-800);margin-bottom:3px;}
+.product-desc{font-size:var(--fs-micro);color:var(--gray-400);line-height:1.5;margin-bottom:6px;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-size:15px;font-weight:var(--fw-bold);color:var(--az-700);}
+.product-price-old{font-size:var(--fs-micro);color:var(--gray-400);text-decoration:line-through;margin-left:4px;}
+.product-tag-sale{background:#FFF0E6;color:#E65100;font-size:10px;font-weight:var(--fw-bold);padding:2px 8px;border-radius:50px;}
+.product-tag-new{background:#E8F5E9;color:#2E7D32;font-size:10px;font-weight:var(--fw-bold);padding:2px 8px;border-radius:50px;}
+.novedad-card{background:linear-gradient(180deg,var(--b2-from),var(--b2-to));border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow-sm);}
+.novedad-date{font-size:10px;font-weight:var(--fw-semibold);color:var(--gray-400);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.novedad-title{font-size:var(--fs-service);font-weight:var(--fw-semibold);color:var(--gray-800);margin-bottom:6px;}
+.novedad-text{font-size:var(--fs-body);color:var(--gray-600);line-height:1.65;}
+/* ─── HOSPITALIZACIÓN ─── */
+.hosp-hero{background:linear-gradient(135deg,#9B2335,#6A1520);border-radius:var(--radius);padding:20px;margin-bottom:12px;color:var(--white);position:relative;overflow:hidden;}
+.hosp-hero::after{content:'🏨';position:absolute;right:-8px;bottom:-12px;font-size:80px;opacity:0.08;}
+.hosp-status-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.hosp-status-dot{width:10px;height:10px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,0.3);flex-shrink:0;}
+.hosp-status-label{font-size:12px;font-weight:var(--fw-semibold);color:rgba(255,255,255,0.85);}
+.hosp-patient-name{font-size:20px;font-weight:var(--fw-bold);margin-bottom:2px;}
+.hosp-patient-sub{font-size:var(--fs-micro);opacity:0.6;}
+.hosp-vitals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.vital-box{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:10px;text-align:center;}
+.vital-val{font-size:16px;font-weight:var(--fw-bold);color:var(--white);}
+.vital-label{font-size:9px;font-weight:var(--fw-light);color:rgba(255,255,255,0.55);letter-spacing:0.8px;text-transform:uppercase;margin-top:2px;}
+.timeline{position:relative;padding-left:22px;margin-bottom:12px;}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1.5px;background:var(--gray-200);}
+.timeline-item{position:relative;margin-bottom:14px;}
+.timeline-dot{position:absolute;left:-22px;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--white);box-shadow:var(--shadow-sm);}
+.tl-active{background:var(--az-500);}
+.tl-done{background:var(--urg-baja);}
+.tl-pending{background:var(--gray-200);}
+.timeline-time{font-size:10px;font-weight:var(--fw-semibold);color:var(--gray-400);letter-spacing:0.5px;margin-bottom:2px;}
+.timeline-text{font-size:var(--fs-body);color:var(--gray-700);line-height:1.55;}
+.hosp-info-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-100);}
+.hosp-info-row:last-child{border-bottom:none;}
+.hosp-info-ico{width:32px;height:32px;border-radius:9px;background:var(--az-100);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.hosp-info-label{font-size:10px;color:var(--gray-400);font-weight:var(--fw-medium);margin-bottom:1px;}
+.hosp-info-val{font-size:var(--fs-body);color:var(--gray-800);font-weight:var(--fw-semibold);}
+.checklist-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--gray-100);font-size:var(--fs-body);color:var(--gray-600);}
+.checklist-item:last-child{border-bottom:none;}
+.check-ico{font-size:16px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ════ SPLASH ════ -->
+<div class="screen active" id="screen-splash">
+  <div class="splash-bg-ring splash-ring-1"></div>
+  <div class="splash-bg-ring splash-ring-2"></div>
+  <div class="splash-bg-ring splash-ring-3"></div>
+  <div class="splash-logo-area">
+    <div class="splash-logo-placeholder">🐾</div>
+    <div class="splash-clinic-name">[Nombre Clínica]</div>
+    <div class="splash-slogan">[Eslogan · Ciudad]</div>
+  </div>
+  <div class="splash-text-excellence">Salud animal, bienestar familiar. Atención veterinaria de excelencia para tu mascota.</div>
+  <button class="splash-btn" onclick="showScreen('screen-login')">Ingresar</button>
+  <div class="splash-powered">Powered by <b>By</b><b style="font-weight:700">Radii</b></div>
+</div>
+
+<!-- ════ LOGIN ════ -->
+<div class="screen" id="screen-login">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo-mini">🐾</div>
+      <div class="login-title">Bienvenido/a</div>
+      <div class="login-sub">Ingresá con tus datos</div>
+    </div>
+    <div class="login-field">
+      <label class="login-label">Email</label>
+      <input class="login-input" type="email" placeholder="tu@email.com">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Contraseña</label>
+      <input class="login-input" type="password" placeholder="••••••••">
+    </div>
+    <button class="login-enter-btn" onclick="enterApp()">Entrar</button>
+    <div class="login-recover"><a href="#">Recuperar usuario</a> &nbsp;·&nbsp; <a href="#">Recuperar contraseña</a></div>
+  </div>
+  <div class="login-tech-phrase">Gestión clínica integrada · Red veterinaria de confianza</div>
+  <div class="login-powered">Powered by <b>By</b><b style="font-weight:700">Radii</b></div>
+</div>
+
+<!-- ════ APP ════ -->
+<div class="screen" id="screen-app">
+
+  <header class="app-header">
+    <button class="header-back-btn" id="backBtn" onclick="goBack()">←</button>
+    <div class="header-logo">
+      <div class="header-logo-box">🐾</div>
+      <div>
+        <div class="header-clinic-name">[Nombre Clínica]</div>
+        <div class="header-clinic-esp">[Veterinaria · Ciudad]</div>
+      </div>
+    </div>
+    <div style="width:34px;height:34px;border-radius:50%;background:var(--az-100);border:1.5px solid var(--az-300);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--az-700);">T</div>
+  </header>
+
+  <!-- ══ P1 · DASHBOARD ══ -->
+  <div class="portico active" id="portico-dashboard">
+    <div class="dashboard-hero">
+      <div class="dash-greeting">BIENVENIDA/O</div>
+      <div class="dash-name">Dr./a. [Nombre]</div>
+      <div class="dash-rol">Titular · Dashboard</div>
+    </div>
+    <div class="dash-alerts">
+      <div class="dash-alert-chip chip-blue">🔔 3 Alertas</div>
+      <div class="dash-alert-chip chip-amber">📅 2 Turnos hoy</div>
+      <div class="dash-alert-chip chip-green">✅ Red activa</div>
+      <div class="dash-alert-chip chip-blue">📨 1 Aviso</div>
+    </div>
+    <div class="dash-quick-grid">
+      <div class="dash-quick-card" onclick="switchPortico('portico-urgencias');setFooter('footer-variable')">
+        <div class="dqc-icon">🚨</div>
+        <div class="dqc-label">Urgencias</div>
+        <div class="dqc-sub">Triaje activo</div>
+      </div>
+      <div class="dash-quick-card" onclick="switchPortico('portico-turnos');setFooter('footer-variable')">
+        <div class="dqc-icon">📅</div>
+        <div class="dqc-label">Turnos</div>
+        <div class="dqc-sub">Agendar cita</div>
+      </div>
+      <div class="dash-quick-card" onclick="switchPortico('portico-derivaciones');setFooter('footer-variable')">
+        <div class="dqc-icon">🔗</div>
+        <div class="dqc-label">Derivaciones</div>
+        <div class="dqc-sub">Red profesional</div>
+      </div>
+      <div class="dash-quick-card" onclick="switchPortico('portico-pacientes');setFooter('footer-variable')">
+        <div class="dqc-icon">🐶</div>
+        <div class="dqc-label">Pacientes</div>
+        <div class="dqc-sub">Fichas y VIP</div>
+      </div>
+    </div>
+    <div style="padding:0 16px"><div class="t-section">Módulos activos</div></div>
+    <div class="esp-grid" style="padding:0 16px">
+      <div class="esp-card" onclick="switchPortico('portico-servicios')">
+        <div class="esp-ico">🩺</div>
+        <div class="esp-name">Servicios</div>
+        <span class="esp-tag" style="background:var(--az-100);color:var(--az-700)">Activo</span>
+      </div>
+      <div class="esp-card" onclick="switchPortico('portico-orientacion')">
+        <div class="esp-ico">💡</div>
+        <div class="esp-name">Orientación</div>
+        <span class="esp-tag" style="background:var(--b4-from);color:var(--urg-baja)">Activo</span>
+      </div>
+      <div class="esp-card" onclick="switchPortico('portico-educativo')">
+        <div class="esp-ico">📚</div>
+        <div class="esp-name">¿Sabías que...?</div>
+        <span class="esp-tag" style="background:var(--b3-from);color:#6B4EA0">Activo</span>
+      </div>
+      <div class="esp-card" onclick="switchPortico('portico-internos')">
+        <div class="esp-ico">👥</div>
+        <div class="esp-name">Internos</div>
+        <span class="esp-tag" style="background:var(--b5-from);color:#C05020">Activo</span>
+      </div>
+      <div class="esp-card" onclick="switchPortico('portico-petshop')">
+        <div class="esp-ico">🛍️</div>
+        <div class="esp-name">Pet Shop</div>
+        <span class="esp-tag" style="background:#FFF0E6;color:#E65100">Activo</span>
+      </div>
+      <div class="esp-card" onclick="switchPortico('portico-hospitalizacion')">
+        <div class="esp-ico">🏨</div>
+        <div class="esp-name">Hospitalización</div>
+        <span class="esp-tag" style="background:var(--urg-alta-bg);color:var(--urg-alta)">Activo</span>
+      </div>
+    </div>
+    <div class="membresia-card" style="margin:0 16px 16px">
+      <div class="memb-ring memb-ring-1"></div>
+      <div class="memb-ring memb-ring-2"></div>
+      <div class="memb-nivel">⭐ Miembro Ingresante</div>
+      <div class="memb-nombre">Dr./a. [Nombre Apellido]</div>
+      <div class="memb-codigo">TIT-[COD]-001 · ByRadii Network</div>
+      <div class="memb-cert">🏅 Certificado de Ingreso a la Red</div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b style="font-weight:700">Radii</b> · byradii.com</div>
+  </div>
+
+  <!-- ══ P2 · URGENCIAS ══ -->
+  <div class="portico" id="portico-urgencias">
+    <div class="t-titulo" style="margin-bottom:6px">Urgencias</div>
+    <div class="t-body" style="margin-bottom:16px">Seleccioná el nivel que corresponde a la situación de tu mascota</div>
+    <div class="urg-nivel urg-alta" onclick="showUrgDetalle('alta')">
+      <div class="urg-dot"></div>
+      <div class="urg-info">
+        <div class="urg-nivel-label">🔴 Alta prioridad</div>
+        <div class="urg-desc">Dificultad respiratoria, convulsiones, trauma severo, intoxicación</div>
+      </div>
+      <span style="color:var(--urg-alta);font-size:20px">›</span>
+    </div>
+    <div class="urg-nivel urg-media" onclick="showUrgDetalle('media')">
+      <div class="urg-dot"></div>
+      <div class="urg-info">
+        <div class="urg-nivel-label">🟡 Media prioridad</div>
+        <div class="urg-desc">Vómito/diarrea persistente, herida abierta, cojera, fiebre</div>
+      </div>
+      <span style="color:var(--urg-media);font-size:20px">›</span>
+    </div>
+    <div class="urg-nivel urg-baja" onclick="showUrgDetalle('baja')">
+      <div class="urg-dot"></div>
+      <div class="urg-info">
+        <div class="urg-nivel-label">🟢 Baja prioridad</div>
+        <div class="urg-desc">Inapetencia leve, decaimiento post-vacuna, molestia cutánea</div>
+      </div>
+      <span style="color:var(--urg-baja);font-size:20px">›</span>
+    </div>
+    <div id="urg-detalle" style="display:none">
+      <div class="urg-item-card" id="urg-detalle-card">
+        <div class="urg-item-header">
+          <div class="urg-item-ico" id="urg-d-ico"></div>
+          <div>
+            <div class="urg-item-title" id="urg-d-title"></div>
+            <div class="urg-item-sub" id="urg-d-sub"></div>
+          </div>
+        </div>
+        <div class="urg-item-body" id="urg-d-desc"></div>
+        <div style="margin-bottom:10px">
+          <div class="t-section">Qué hacer ahora</div>
+          <div class="t-body" id="urg-d-inst" style="line-height:1.7"></div>
+        </div>
+        <div class="urg-alert-box" id="urg-d-alert"></div>
+        <button class="btn-primary" style="margin-top:12px" id="urg-d-wa">💬 Contactar por WhatsApp</button>
+        <button class="btn-soft" style="margin-top:8px;width:100%" onclick="hideUrgDetalle()">← Volver al triaje</button>
+      </div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P3 · SERVICIOS ══ -->
+  <div class="portico" id="portico-servicios">
+    <div class="t-titulo" style="margin-bottom:6px">Servicios</div>
+    <div class="t-body" style="margin-bottom:16px">Tratamientos disponibles en esta clínica</div>
+
+    <div class="t-section">Medicina General y Preventiva</div>
+    <div class="serv-card" onclick="toggleServ(this)">
+      <div class="serv-header">
+        <div class="serv-ico" style="background:var(--az-100)">🩺</div>
+        <div class="serv-body">
+          <div class="serv-title">Consulta General</div>
+          <div class="serv-desc">Examen físico completo: peso, temperatura, piel, pelaje y signos vitales.</div>
+          <span class="serv-tag" style="background:var(--az-100);color:var(--az-700)">Recomendado anual</span>
+        </div>
+      </div>
+      <div class="serv-expand">
+        <div class="serv-detail-row"><span>✓</span><span>Revisión integral por sistemas</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Control de peso y condición corporal</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Evaluación de piel, orejas y dentadura</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Plan sanitario personalizado</span></div>
+      </div>
+    </div>
+    <div class="serv-card" onclick="toggleServ(this)">
+      <div class="serv-header">
+        <div class="serv-ico" style="background:#FFF0F5">💉</div>
+        <div class="serv-body">
+          <div class="serv-title">Vacunación</div>
+          <div class="serv-desc">Esquema completo para perros y gatos según edad y estilo de vida.</div>
+          <span class="serv-tag" style="background:#FFF0F5;color:#C2185B">Según calendario</span>
+        </div>
+      </div>
+      <div class="serv-expand">
+        <div class="serv-detail-row"><span>✓</span><span>Polivalente canina (quíntuple / óctuple)</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Triple felina + leucemia felina</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Antirrábica según normativa regional</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Registro y calendario de próximas dosis</span></div>
+      </div>
+    </div>
+    <div class="serv-card" onclick="toggleServ(this)">
+      <div class="serv-header">
+        <div class="serv-ico" style="background:#F5FFE8">🪱</div>
+        <div class="serv-body">
+          <div class="serv-title">Desparasitación</div>
+          <div class="serv-desc">Control interno y externo para proteger a tu mascota y a toda la familia.</div>
+          <span class="serv-tag" style="background:#F5FFE8;color:#388E3C">Preventivo</span>
+        </div>
+      </div>
+      <div class="serv-expand">
+        <div class="serv-detail-row"><span>✓</span><span>Antiparasitarios internos cada 3 meses</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Antipulgas y garrapatas mensual o trimestral</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Presentaciones: comprimidos, pipetas, collares</span></div>
+      </div>
+    </div>
+
+    <!-- PLAN SANITARIO -->
+    <div class="t-section">Plan sanitario de la mascota</div>
+    <div class="plan-card">
+      <div style="font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:12px">📋 Próximas fechas · [Nombre Mascota]</div>
+      <div class="plan-row">
+        <div class="plan-ico">💉</div>
+        <div class="plan-info">
+          <div class="plan-label">Vacuna anual</div>
+          <div class="plan-date">Próxima: [DD/MM/AAAA]</div>
+        </div>
+        <span class="plan-badge" style="background:#FFF0F5;color:#C2185B">Pendiente</span>
+      </div>
+      <div class="plan-row">
+        <div class="plan-ico">🪱</div>
+        <div class="plan-info">
+          <div class="plan-label">Desparasitación</div>
+          <div class="plan-date">Próxima: [DD/MM/AAAA]</div>
+        </div>
+        <span class="plan-badge" style="background:var(--urg-media-bg);color:var(--urg-media)">Próximo</span>
+      </div>
+      <div class="plan-row">
+        <div class="plan-ico">🩺</div>
+        <div class="plan-info">
+          <div class="plan-label">Control general</div>
+          <div class="plan-date">Próximo: [DD/MM/AAAA]</div>
+        </div>
+        <span class="plan-badge" style="background:var(--urg-baja-bg);color:var(--urg-baja)">Al día</span>
+      </div>
+    </div>
+
+    <div class="t-section">Procedimientos y cirugías</div>
+    <div class="serv-card" onclick="toggleServ(this)">
+      <div class="serv-header">
+        <div class="serv-ico" style="background:#EDE8FA">✂️</div>
+        <div class="serv-body">
+          <div class="serv-title">Cirugías</div>
+          <div class="serv-desc">Esterilización y procedimientos quirúrgicos con anestesia segura y monitoreo.</div>
+          <span class="serv-tag" style="background:#EDE8FA;color:#6B4EA0">Con seguimiento</span>
+        </div>
+      </div>
+      <div class="serv-expand">
+        <div class="serv-detail-row"><span>✓</span><span>Esterilización canina y felina (OVH y orquiectomía)</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Monitoreo anestésico completo</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Control post-operatorio incluido</span></div>
+        <div class="serv-detail-row"><span>⚠️</span><span>Requiere estudios pre-anestésicos</span></div>
+      </div>
+    </div>
+    <div class="serv-card" onclick="toggleServ(this)">
+      <div class="serv-header">
+        <div class="serv-ico" style="background:#E8F5E9">🛁</div>
+        <div class="serv-body">
+          <div class="serv-title">Baño y Peluquería</div>
+          <div class="serv-desc">Estética e higiene profesional adaptada a cada raza y tipo de pelaje.</div>
+          <span class="serv-tag" style="background:#E8F5E9;color:#388E3C">Con reserva</span>
+        </div>
+      </div>
+      <div class="serv-expand">
+        <div class="serv-detail-row"><span>✓</span><span>Baño con shampoo medicado o cosmético</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Corte de uñas y limpieza de orejas</span></div>
+        <div class="serv-detail-row"><span>✓</span><span>Corte de pelo según estándar de raza</span></div>
+      </div>
+    </div>
+
+    <div class="t-section">Diagnóstico y hospitalización</div>
+    <div class="esp-grid">
+      <div class="esp-card"><div class="esp-ico">🔬</div><div class="esp-name">Laboratorio Clínico</div></div>
+      <div class="esp-card"><div class="esp-ico">📷</div><div class="esp-name">Rayos X y Ecografía</div></div>
+      <div class="esp-card"><div class="esp-ico">🏨</div><div class="esp-name">Hospitalización</div></div>
+      <div class="esp-card"><div class="esp-ico">🦷</div><div class="esp-name">Odontología Vet.</div></div>
+      <div class="esp-card"><div class="esp-ico">🧬</div><div class="esp-name">Dermatología</div></div>
+      <div class="esp-card"><div class="esp-ico">❤️</div><div class="esp-name">Cardiología</div></div>
+      <div class="esp-card"><div class="esp-ico">🦴</div><div class="esp-name">Traumatología</div></div>
+      <div class="esp-card"><div class="esp-ico">👁️</div><div class="esp-name">Oftalmología</div></div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P5 · EDUCATIVO ══ -->
+  <div class="portico" id="portico-educativo">
+    <div class="t-titulo" style="margin-bottom:6px">¿Sabías que...?</div>
+    <div class="t-body" style="margin-bottom:16px">Conocé cada área y cuándo la necesita tu mascota</div>
+    <div class="sabias-card">
+      <div class="sabias-header">
+        <div class="sabias-ico" style="background:#FFF0F5">💉</div>
+        <div class="sabias-pregunta">¿Qué es la vacunación y por qué es obligatoria?</div>
+      </div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué es?</div><div class="sabias-item-val">Estimulación del sistema inmune para proteger contra enfermedades infecciosas graves como moquillo, parvovirus y rabia.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué previene?</div><div class="sabias-item-val">Enfermedades mortales o que generan secuelas permanentes. Algunas, como la rabia, también protegen a las personas.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Cuándo vacunar?</div><div class="sabias-item-val">Primera dosis entre las 6 y 8 semanas de vida, con refuerzos hasta los 4 meses y luego anual.</div></div>
+      <div class="sabias-cta">💬 Consultá el calendario de tu mascota →</div>
+    </div>
+    <div class="sabias-card">
+      <div class="sabias-header">
+        <div class="sabias-ico" style="background:var(--urg-baja-bg)">✂️</div>
+        <div class="sabias-pregunta">¿Qué es la esterilización y cuándo conviene?</div>
+      </div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué es?</div><div class="sabias-item-val">Procedimiento quirúrgico que elimina la reproducción. En hembras se extirpan ovarios y útero; en machos, los testículos.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué resuelve?</div><div class="sabias-item-val">Previene tumores mamarios, piometra, conductas de marcaje y embarazos no deseados.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Cuándo?</div><div class="sabias-item-val">En general a partir de los 6 meses, antes del primer celo en hembras para mayor protección.</div></div>
+      <div class="sabias-cta">💬 Consultá si tu mascota ya está en edad →</div>
+    </div>
+    <div class="sabias-card">
+      <div class="sabias-header">
+        <div class="sabias-ico" style="background:#F5FFE8">🪱</div>
+        <div class="sabias-pregunta">¿Por qué desparasitar con regularidad?</div>
+      </div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué es?</div><div class="sabias-item-val">Tratamiento con medicamentos para eliminar parásitos internos (giardia, toxocara) y externos (pulgas, garrapatas, ácaros).</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué previene?</div><div class="sabias-item-val">Anemia, pérdida de peso, transmisión de parásitos a personas del hogar, especialmente niños.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Con qué frecuencia?</div><div class="sabias-item-val">Interna cada 3 meses; externa según el producto (mensual a trimestral).</div></div>
+      <div class="sabias-cta">💬 Preguntá qué producto conviene más →</div>
+    </div>
+    <div class="sabias-card">
+      <div class="sabias-header">
+        <div class="sabias-ico" style="background:var(--b3-from)">🧬</div>
+        <div class="sabias-pregunta">¿Qué es la dermatología veterinaria?</div>
+      </div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué es?</div><div class="sabias-item-val">Especialidad que trata enfermedades de piel, pelo, orejas y uñas en animales.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Qué resuelve?</div><div class="sabias-item-val">Alergias, hongos, sarna, otitis, alopecia y dermatitis atópica, entre otras.</div></div>
+      <div class="sabias-item"><div class="sabias-item-label">¿Cuándo consultar?</div><div class="sabias-item-val">Si tu mascota se rasca con frecuencia, tiene manchas, pérdida de pelo o mal olor persistente.</div></div>
+      <div class="sabias-cta">💬 Consultá sobre este tratamiento →</div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P6 · ORIENTACIÓN ══ -->
+  <div class="portico" id="portico-orientacion">
+    <div class="t-titulo" style="margin-bottom:6px">Orientación</div>
+    <div class="t-body" style="margin-bottom:14px">Post-procedimientos · Cuidados en casa · FAQs</div>
+    <div class="post-tabs">
+      <button class="post-tab active" onclick="setOrienTab(this,'post')">Post-procedimiento</button>
+      <button class="post-tab" onclick="setOrienTab(this,'higiene')">Cuidados en casa</button>
+      <button class="post-tab" onclick="setOrienTab(this,'faq')">Preguntas frecuentes</button>
+    </div>
+
+    <!-- POST-PROCEDIMIENTO -->
+    <div id="orien-post">
+      <div class="t-section">Seleccioná el procedimiento</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn-soft" onclick="setPostProc(this,'cirugia')" style="font-size:12px">✂️ Cirugía</button>
+        <button class="btn-soft" onclick="setPostProc(this,'vacuna')" style="font-size:12px">💉 Vacuna</button>
+        <button class="btn-soft" onclick="setPostProc(this,'despara')" style="font-size:12px">🪱 Desparasitación</button>
+        <button class="btn-soft" onclick="setPostProc(this,'dental')" style="font-size:12px">🦷 Limpieza dental</button>
+        <button class="btn-soft" onclick="setPostProc(this,'hospitalizacion')" style="font-size:12px">🏨 Hospitalización</button>
+      </div>
+      <div class="post-card" id="post-card">
+        <div class="t-section" id="post-title" style="margin-bottom:12px">Post-Cirugía</div>
+        <div class="post-sections">
+          <div class="post-section ps-normal"><div class="ps-label">Es normal</div><div class="ps-text" id="post-normal">Letargo las primeras 24h por la anestesia. Inflamación leve en la herida y pérdida de apetito transitoria.</div></div>
+          <div class="post-section ps-hacer"><div class="ps-label">Qué hacer</div><div class="ps-text" id="post-hacer">Mantené la herida limpia y seca. Usá el collar isabelino. Administrá la medicación indicada puntualmente.</div></div>
+          <div class="post-section ps-evitar"><div class="ps-label">Evitar</div><div class="ps-text" id="post-evitar">No permitas que lama la herida. Evitá baños y ejercicio intenso los primeros 10 días.</div></div>
+          <div class="post-section ps-llamar"><div class="ps-label">Llamar si...</div><div class="ps-text" id="post-llamar">Fiebre, herida con pus, sangrado activo, vómitos repetidos o si no come pasadas las 48 horas.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUIDADOS EN CASA -->
+    <div id="orien-higiene" style="display:none">
+      <div class="higiene-card">
+        <div class="t-section">Higiene y cuidados básicos</div>
+        <div class="higiene-paso"><div class="higiene-num">1</div><div class="higiene-text">Cepillá el pelaje de tu mascota 2-3 veces por semana para prevenir nudos, parasitosis y detectar lesiones en piel.</div></div>
+        <div class="higiene-paso"><div class="higiene-num">2</div><div class="higiene-text">Revisá las orejas semanalmente. Deben estar secas y sin olor. Limpiá con un producto específico solo si hay suciedad.</div></div>
+        <div class="higiene-paso"><div class="higiene-num">3</div><div class="higiene-text">Cortá las uñas cada 3-4 semanas. Si escuchás el "tac" en el piso, ya es momento. Evitá cortar el tejido vivo (rosado).</div></div>
+        <div class="higiene-paso"><div class="higiene-num">4</div><div class="higiene-text">Bañá cada 3-4 semanas con shampoo pH neutro para mascotas. El exceso de baños puede resecar la piel.</div></div>
+        <div class="higiene-paso"><div class="higiene-num">5</div><div class="higiene-text">Cepillá los dientes 2-3 veces por semana con pasta dental especial para mascotas. La salud bucal impacta en el corazón y riñones.</div></div>
+      </div>
+      <div class="caja caja-gradient-b4" style="margin:0 0 12px">
+        <div class="caja-inner">
+          <div class="t-section">Nutrición y pesos saludables</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:var(--fs-body)"><span>🐕</span><span><b>Cachorro:</b> alimento específico 3-4 veces por día</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:var(--fs-body)"><span>🐶</span><span><b>Adulto:</b> 2 comidas diarias, cantidad según peso</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:var(--fs-body)"><span>🧓</span><span><b>Senior:</b> dieta senior con control renal</span></div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:var(--fs-body)"><span>🚫</span><span><b>Prohibido:</b> chocolate, uva, cebolla, ajo, xilitol</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div id="orien-faq" style="display:none">
+      <div class="t-section" style="margin-bottom:12px">Consultas frecuentes</div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div style="display:flex;align-items:center;gap:9px"><div class="faq-q-ico">📅</div>¿Cada cuánto debo ir al veterinario?</div>
+          <div class="faq-chev">▼</div>
+        </button>
+        <div class="faq-ans"><div class="faq-ans-inner">Mascotas sanas adultas: mínimo una vez al año. Cachorros y geriátricos: cada 6 meses. Si notás algún cambio en comportamiento, apetito o movilidad, no esperes el turno de rutina.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div style="display:flex;align-items:center;gap:9px"><div class="faq-q-ico">💉</div>¿Mi mascota puede salir después de vacunarse?</div>
+          <div class="faq-chev">▼</div>
+        </button>
+        <div class="faq-ans"><div class="faq-ans-inner">En general sí, pero evitá el contacto con perros desconocidos hasta completar el esquema inicial en cachorros. Podés notar letargo o leve molestia en la zona las primeras 24-48h, es normal.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div style="display:flex;align-items:center;gap:9px"><div class="faq-q-ico">🪱</div>¿Cómo sé si mi mascota tiene parásitos?</div>
+          <div class="faq-chev">▼</div>
+        </button>
+        <div class="faq-ans"><div class="faq-ans-inner">Signos frecuentes: vómitos con aspecto de espagueti, barriga inflada, pérdida de peso a pesar de comer bien, presencia de segmentos en la zona anal o en las heces. La desparasitación preventiva evita llegar a ese punto.</div></div>
+      </div>
+      <div class="t-section" style="margin-top:16px;margin-bottom:12px">Nutrición y comportamiento</div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div style="display:flex;align-items:center;gap:9px"><div class="faq-q-ico">🍗</div>¿Puedo darle comida casera?</div>
+          <div class="faq-chev">▼</div>
+        </button>
+        <div class="faq-ans"><div class="faq-ans-inner">Puede ser una opción si está correctamente balanceada por un veterinario nutricionista. El alimento balanceado premium formulado es el más conveniente para garantizar todos los nutrientes necesarios.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <div style="display:flex;align-items:center;gap:9px"><div class="faq-q-ico">😰</div>Mi mascota se pone nerviosa en la consulta. ¿Qué hago?</div>
+          <div class="faq-chev">▼</div>
+        </button>
+        <div class="faq-ans"><div class="faq-ans-inner">Traé un snack que le encante, llegá tranquilo y evitá transmitir nerviosismo. Podemos indicar feromonas calmantes o técnicas de manejo con bajo estrés. Cuéntanos antes de la consulta.</div></div>
+      </div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P7 · TURNOS ══ -->
+  <div class="portico" id="portico-turnos">
+    <div class="t-titulo" style="margin-bottom:6px">Solicitar Turno</div>
+    <div class="t-body" style="margin-bottom:16px">Reservá en minutos · Confirmamos por WhatsApp</div>
+    <div class="turno-step">
+      <div class="step-num">Paso 1 de 4</div>
+      <div class="step-title">¿Cuál es el motivo?</div>
+      <div class="motivo-grid">
+        <div class="motivo-btn" onclick="selectMotivo(this,'Control y prevención')"><div class="motivo-icon">🟢</div><div class="motivo-label">Control y prevención</div></div>
+        <div class="motivo-btn" onclick="selectMotivo(this,'Vacunación')"><div class="motivo-icon">💉</div><div class="motivo-label">Vacunación</div></div>
+        <div class="motivo-btn" onclick="selectMotivo(this,'Es una urgencia')"><div class="motivo-icon">🔴</div><div class="motivo-label">Es una urgencia</div></div>
+        <div class="motivo-btn" onclick="selectMotivo(this,'Cirugía programada')"><div class="motivo-icon">✂️</div><div class="motivo-label">Cirugía programada</div></div>
+        <div class="motivo-btn" onclick="selectMotivo(this,'Baño / Peluquería')"><div class="motivo-icon">🛁</div><div class="motivo-label">Baño / Peluquería</div></div>
+        <div class="motivo-btn" onclick="selectMotivo(this,'Otra consulta')"><div class="motivo-icon">💬</div><div class="motivo-label">Otra consulta</div></div>
+      </div>
+    </div>
+    <div class="turno-step">
+      <div class="step-num">Paso 2 de 4</div>
+      <div class="step-title">Datos de tu mascota</div>
+      <input class="input-field" type="text" placeholder="Nombre de la mascota *">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <select class="input-field" style="margin-bottom:0"><option value="">Especie...</option><option>Perro</option><option>Gato</option><option>Ave</option><option>Conejo</option><option>Otro</option></select>
+        <select class="input-field" style="margin-bottom:0"><option value="">Edad...</option><option>Cachorro (0-1 año)</option><option>Joven (1-3 años)</option><option>Adulto (3-7 años)</option><option>Senior (7+ años)</option></select>
+      </div>
+    </div>
+    <div class="turno-step">
+      <div class="step-num">Paso 3 de 4</div>
+      <div class="step-title">Tus datos</div>
+      <input class="input-field" type="text" placeholder="Nombre del dueño/a *">
+      <input class="input-field" type="tel" placeholder="WhatsApp *">
+      <div style="font-size:13px;font-weight:600;color:var(--gray-600);margin-bottom:8px">¿Es tu primera visita?</div>
+      <div style="display:flex;gap:8px">
+        <div class="motivo-btn" onclick="selectRadioSingle(this,'.primera-opt')" style="flex:1"><div class="motivo-label">Sí, primera vez</div></div>
+        <div class="motivo-btn primera-opt" onclick="selectRadioSingle(this,'.primera-opt')" style="flex:1"><div class="motivo-label">Ya soy paciente</div></div>
+      </div>
+    </div>
+    <div class="turno-step">
+      <div class="step-num">Paso 4 de 4</div>
+      <div class="step-title">Fecha y hora preferida</div>
+      <input class="input-field" type="date">
+      <select class="input-field"><option value="">Seleccionar horario...</option><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select>
+      <input class="input-field" type="text" placeholder="Mensaje adicional (opcional)">
+    </div>
+    <div style="padding:0 0 12px">
+      <button class="btn-primary" onclick="enviarTurno()">📅 Enviar solicitud por WhatsApp</button>
+      <div class="turno-confirm">Recibirás confirmación por WhatsApp o llamada</div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P8 · DERIVACIONES ══ -->
+  <div class="portico" id="portico-derivaciones">
+    <div class="t-titulo" style="margin-bottom:6px">Derivaciones</div>
+    <div class="t-body" style="margin-bottom:14px">Red de confianza veterinaria</div>
+    <div class="protocolo-banner">
+      <div class="proto-title">Protocolo de derivación</div>
+      <div class="proto-step"><div class="proto-num">1</div><div class="proto-text">Titular deriva — el sistema notifica al especialista</div></div>
+      <div class="proto-step"><div class="proto-num">2</div><div class="proto-text">Especialista confirma disponibilidad y honorarios</div></div>
+      <div class="proto-step"><div class="proto-num">3</div><div class="proto-text">Especialista cierra con informe clínico y económico</div></div>
+      <div class="proto-step"><div class="proto-num">4</div><div class="proto-text">Sistema notifica al titular para continuar seguimiento</div></div>
+    </div>
+    <div class="t-section">Especialistas</div>
+    <div class="deriv-card">
+      <div class="deriv-header">
+        <div class="deriv-avatar">🧬</div>
+        <div style="flex:1">
+          <div class="deriv-name">Dr./a. [Nombre]</div>
+          <div class="deriv-esp">Dermatología · Piel y alergia</div>
+          <span class="disp-badge disp-activo" style="margin-top:4px">● Activo</span>
+        </div>
+        <div style="font-size:var(--fs-micro);color:var(--gray-400);font-family:monospace">ESP-[COD]-001</div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">💬 Mensaje</button>
+        <button class="deriv-btn">📋 Derivar paciente</button>
+      </div>
+    </div>
+    <div class="deriv-card">
+      <div class="deriv-header">
+        <div class="deriv-avatar">❤️</div>
+        <div style="flex:1">
+          <div class="deriv-name">Dr./a. [Nombre]</div>
+          <div class="deriv-esp">Cardiología · Ecocardiografía</div>
+          <span class="disp-badge disp-ausente" style="margin-top:4px">● Ausencia temporal</span>
+        </div>
+        <div style="font-size:var(--fs-micro);color:var(--gray-400);font-family:monospace">ESP-[COD]-002</div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">💬 Mensaje</button>
+        <button class="deriv-btn">📋 Derivar paciente</button>
+      </div>
+    </div>
+    <div class="deriv-card">
+      <div class="deriv-header">
+        <div class="deriv-avatar">🦴</div>
+        <div style="flex:1">
+          <div class="deriv-name">Dr./a. [Nombre]</div>
+          <div class="deriv-esp">Traumatología · Ortopedia</div>
+          <span class="disp-badge disp-activo" style="margin-top:4px">● Activo</span>
+        </div>
+        <div style="font-size:var(--fs-micro);color:var(--gray-400);font-family:monospace">ESP-[COD]-003</div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">💬 Mensaje</button>
+        <button class="deriv-btn">📋 Derivar paciente</button>
+      </div>
+    </div>
+    <div class="t-section">Laboratorio y Diagnóstico</div>
+    <div class="deriv-card">
+      <div class="deriv-header">
+        <div class="deriv-avatar">🔬</div>
+        <div style="flex:1">
+          <div class="deriv-name">Lab. Veterinario [Nombre]</div>
+          <div class="deriv-esp">Análisis clínicos · Histopatología</div>
+          <span class="disp-badge disp-activo" style="margin-top:4px">● Activo</span>
+        </div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">💬 Contactar</button>
+        <button class="deriv-btn">📦 Enviar muestra</button>
+      </div>
+    </div>
+    <div class="deriv-card">
+      <div class="deriv-header">
+        <div class="deriv-avatar">📷</div>
+        <div style="flex:1">
+          <div class="deriv-name">Centro de Imágenes [Nombre]</div>
+          <div class="deriv-esp">Radiología · Ecografía · TAC</div>
+          <span class="disp-badge disp-activo" style="margin-top:4px">● Activo</span>
+        </div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">💬 Contactar</button>
+        <button class="deriv-btn">🗓️ Solicitar estudio</button>
+      </div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P9 · INTERNOS ══ -->
+  <div class="portico" id="portico-internos">
+    <div class="t-titulo" style="margin-bottom:6px">Internos</div>
+    <div class="t-body" style="margin-bottom:16px">Equipo de la clínica</div>
+    <div class="interno-card">
+      <div class="interno-header">
+        <div class="interno-avatar">🧑‍⚕️</div>
+        <div style="flex:1">
+          <div class="interno-nombre">Dr./a. [Nombre Apellido]</div>
+          <div class="interno-rol">Veterinario/a Titular</div>
+          <span class="rol-badge rol-titular" style="margin-top:4px">Titular</span>
+        </div>
+        <div style="font-size:var(--fs-micro);color:var(--gray-400);font-family:monospace">TIT-[COD]-001</div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">🔔 Alertas</button>
+        <button class="deriv-btn">⚙️ Dashboard</button>
+      </div>
+    </div>
+    <div class="interno-card">
+      <div class="interno-header">
+        <div class="interno-avatar">👩‍💼</div>
+        <div style="flex:1">
+          <div class="interno-nombre">[Nombre Recepcionista]</div>
+          <div class="interno-rol">Gestión de turnos y contacto</div>
+          <span class="rol-badge rol-secretaria" style="margin-top:4px">Secretaria</span>
+        </div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">📅 Agenda</button>
+        <button class="deriv-btn">💬 Mensaje</button>
+      </div>
+    </div>
+    <div class="interno-card">
+      <div class="interno-header">
+        <div class="interno-avatar">👩‍⚕️</div>
+        <div style="flex:1">
+          <div class="interno-nombre">[Nombre Auxiliar]</div>
+          <div class="interno-rol">Auxiliar veterinario/a</div>
+          <span class="rol-badge rol-auxiliar" style="margin-top:4px">Auxiliar</span>
+        </div>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">✅ Tareas</button>
+        <button class="deriv-btn">💬 Mensaje</button>
+      </div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P10 · PACIENTES ══ -->
+  <div class="portico" id="portico-pacientes">
+    <div class="t-titulo" style="margin-bottom:6px">Pacientes</div>
+    <div class="t-body" style="margin-bottom:16px">Fichas · Evolución · Referidos VIP</div>
+    <div class="paciente-card">
+      <div class="paciente-top">
+        <div class="pac-avatar">🐶</div>
+        <div style="flex:1">
+          <div class="pac-nombre">[Nombre Mascota]</div>
+          <div class="pac-codigo">PAC-[COD]-047 · Dueño/a: [Nombre]</div>
+        </div>
+        <div class="vip-badge">★ VIP</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <span class="serv-tag" style="background:var(--az-100);color:var(--az-700);border:1px solid var(--az-300)">💉 Vacuna al día</span>
+        <span class="serv-tag" style="background:var(--urg-baja-bg);color:var(--urg-baja);border:1px solid #A0C8B0">Activo</span>
+      </div>
+      <div class="deriv-actions">
+        <button class="deriv-btn">📋 Ficha</button>
+        <button class="deriv-btn">📊 Evolución</button>
+        <button class="deriv-btn">📅 Turno</button>
+      </div>
+    </div>
+    <div class="t-section">Patient Referral</div>
+    <div class="caja caja-gradient-b7">
+      <div class="caja-inner">
+        <div style="font-size:var(--fs-service);font-weight:var(--fw-semibold);margin-bottom:8px">🌟 Recomendá la clínica</div>
+        <div class="t-body" style="margin-bottom:12px">Si alguien de tu confianza necesita veterinario, compartí tu código. Por cada referido que llegue a consulta, sumás beneficios VIP.</div>
+        <div style="background:var(--az-100);border:1px solid var(--az-300);border-radius:10px;padding:12px;margin-bottom:12px;text-align:center">
+          <div style="font-size:var(--fs-micro);color:var(--gray-400);margin-bottom:4px;letter-spacing:1px">TU CÓDIGO DE REFERIDO</div>
+          <div style="font-size:22px;font-weight:var(--fw-bold);color:var(--az-700);font-family:monospace">REF-[COD]-047</div>
+          <div style="font-size:var(--fs-micro);color:var(--gray-400);margin-top:4px">Válido · Uso único por referido</div>
+        </div>
+        <button class="referido-btn">⭐ Compartir mi código</button>
+      </div>
+    </div>
+    <div class="membresia-card" style="margin-top:4px">
+      <div class="memb-ring memb-ring-1"></div>
+      <div class="memb-ring memb-ring-2"></div>
+      <div class="memb-nivel">🐾 Dueño/a Preferencial</div>
+      <div class="memb-nombre">[Nombre Dueño/a]</div>
+      <div class="memb-codigo">PAC-[COD]-047 · ByRadii Network</div>
+      <div class="memb-cert">🏅 Paciente activo de la red</div>
+    </div>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P11 · PET SHOP ══ -->
+  <div class="portico" id="portico-petshop">
+    <div class="t-titulo" style="margin-bottom:6px">Pet Shop</div>
+    <div class="t-body" style="margin-bottom:14px">Productos, promos y novedades para tu mascota</div>
+
+    <!-- ALERTAS DE PROMOS -->
+    <div class="promo-scroller">
+      <div class="promo-chip promo-chip-hot">🔥 30% OFF alimentos premium</div>
+      <div class="promo-chip promo-chip-new">🆕 Nueva línea antiparasitaria</div>
+      <div class="promo-chip promo-chip-low">⚠️ Últimas unidades: collar GPS</div>
+      <div class="promo-chip promo-chip-info">📦 Envío gratis desde $[monto]</div>
+      <div class="promo-chip promo-chip-hot">🎁 2x1 en snacks naturales</div>
+    </div>
+
+    <!-- PROMO DESTACADA -->
+    <div class="promo-hero" onclick="openWAMsg('Hola, me interesa la promo destacada del Pet Shop. ¿Pueden darme más info?')">
+      <div class="promo-hero-badge">🔥 Promo del mes</div>
+      <div class="promo-hero-title">30% OFF en alimentos<br>premium seleccionados</div>
+      <div class="promo-hero-sub">Solo esta semana · Hasta agotar stock · Válido para clientes de la clínica</div>
+      <button class="promo-hero-btn">💬 Consultar por WhatsApp</button>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="t-section">Categorías</div>
+    <div class="shop-cat-grid">
+      <div class="shop-cat"><div class="shop-cat-ico">🥩</div><div class="shop-cat-label">Alimentos</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🪱</div><div class="shop-cat-label">Antiparas.</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🧴</div><div class="shop-cat-label">Higiene</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🎾</div><div class="shop-cat-label">Juguetes</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🛏️</div><div class="shop-cat-label">Camas</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🦺</div><div class="shop-cat-label">Accesorios</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">💊</div><div class="shop-cat-label">Medicamentos</div></div>
+      <div class="shop-cat"><div class="shop-cat-ico">🐾</div><div class="shop-cat-label">Ver todo</div></div>
+    </div>
+
+    <!-- PRODUCTOS EN OFERTA -->
+    <div class="t-section">🔥 Productos en oferta</div>
+    <div class="product-card" onclick="openWAMsg('Hola, me interesa el producto: Alimento premium adulto razas grandes. ¿Tienen stock?')">
+      <div class="product-img">🥩</div>
+      <div class="product-body">
+        <div class="product-name">Alimento Premium · Adulto Razas Grandes</div>
+        <div class="product-desc">15 kg · Sin colorantes · Alto en proteína</div>
+        <div class="product-footer">
+          <div><span class="product-price">$[precio]</span><span class="product-price-old">$[precio anterior]</span></div>
+          <span class="product-tag-sale">−30%</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" onclick="openWAMsg('Hola, me interesa el producto: Pipeta antiparasitaria. ¿Tienen stock?')">
+      <div class="product-img">🪱</div>
+      <div class="product-body">
+        <div class="product-name">Pipeta Antiparasitaria Mensual</div>
+        <div class="product-desc">Perros 10–25 kg · Pulgas, garrapatas y mosquitos</div>
+        <div class="product-footer">
+          <div><span class="product-price">$[precio]</span><span class="product-price-old">$[precio anterior]</span></div>
+          <span class="product-tag-sale">−20%</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" onclick="openWAMsg('Hola, me interesa el producto: Snacks naturales. ¿Tienen stock?')">
+      <div class="product-img">🦴</div>
+      <div class="product-body">
+        <div class="product-name">Snacks Naturales Deshidratados</div>
+        <div class="product-desc">Pollo y batata · Sin aditivos · Pack x2</div>
+        <div class="product-footer">
+          <div><span class="product-price">$[precio]</span></div>
+          <span class="product-tag-sale">2×1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOVEDADES -->
+    <div class="t-section">🆕 Novedades</div>
+    <div class="novedad-card">
+      <div class="novedad-date">Jun 2026 · Nuevo ingreso</div>
+      <div class="novedad-title">🦺 Nueva línea antiparasitaria de amplio espectro</div>
+      <div class="novedad-text">Incorporamos una nueva línea de productos que combina cobertura interna y externa en un solo comprimido mensual. Disponible para perros y gatos desde 2 kg.</div>
+    </div>
+    <div class="novedad-card">
+      <div class="novedad-date">Jun 2026 · Reposición</div>
+      <div class="novedad-title">🥩 Regresa el alimento premium sin cereal</div>
+      <div class="novedad-text">Volvió la fórmula con proteína de origen único (cordero o salmón), ideal para mascotas con sensibilidades alimentarias. Presentaciones en 3, 7 y 15 kg.</div>
+    </div>
+    <div class="novedad-card">
+      <div class="novedad-date">Jul 2026 · Próximamente</div>
+      <div class="novedad-title">📍 Collares GPS con geovalla</div>
+      <div class="novedad-text">Incorporamos rastreadores GPS livianos con geovalla configurable desde el celular. Ideal para mascotas que disfrutan de espacios abiertos.</div>
+    </div>
+
+    <button class="btn-primary" style="margin-bottom:12px" onclick="openWAMsg('Hola, quiero consultar el catálogo completo del Pet Shop.')">🛍️ Ver catálogo completo por WhatsApp</button>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+  <!-- ══ P12 · HOSPITALIZACIÓN ══ -->
+  <div class="portico" id="portico-hospitalizacion">
+    <div class="t-titulo" style="margin-bottom:6px">Hospitalización</div>
+    <div class="t-body" style="margin-bottom:14px">Seguimiento de internación · Protocolos · Visitas</div>
+
+    <!-- ESTADO DEL PACIENTE -->
+    <div class="hosp-hero">
+      <div class="hosp-status-row">
+        <div class="hosp-status-dot"></div>
+        <div class="hosp-status-label">Paciente internado · En observación</div>
+      </div>
+      <div class="hosp-patient-name">[Nombre Mascota]</div>
+      <div class="hosp-patient-sub">Ingreso: [DD/MM/AAAA HH:MM] · Jaula/Cama: [Nro.]</div>
+      <div class="hosp-vitals">
+        <div class="vital-box"><div class="vital-val">38.5°</div><div class="vital-label">Temperatura</div></div>
+        <div class="vital-box"><div class="vital-val">Normal</div><div class="vital-label">Hidratación</div></div>
+        <div class="vital-box"><div class="vital-val">Activo</div><div class="vital-label">Estado gral.</div></div>
+        <div class="vital-box"><div class="vital-val">Sí</div><div class="vital-label">Comió hoy</div></div>
+      </div>
+    </div>
+
+    <!-- MOTIVO Y DATOS -->
+    <div class="caja" style="margin-bottom:12px">
+      <div class="caja-inner">
+        <div class="t-section">Datos de internación</div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">🐶</div>
+          <div><div class="hosp-info-label">Paciente · Especie · Raza</div><div class="hosp-info-val">[Nombre] · [Especie] · [Raza]</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">🩺</div>
+          <div><div class="hosp-info-label">Motivo de internación</div><div class="hosp-info-val">[Diagnóstico / motivo]</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">🧑‍⚕️</div>
+          <div><div class="hosp-info-label">Veterinario/a tratante</div><div class="hosp-info-val">Dr./a. [Nombre]</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">💊</div>
+          <div><div class="hosp-info-label">Medicación en curso</div><div class="hosp-info-val">[Medicamento · dosis · frecuencia]</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">📅</div>
+          <div><div class="hosp-info-label">Alta estimada</div><div class="hosp-info-val">[DD/MM/AAAA] (sujeto a evolución)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE DE EVOLUCIÓN -->
+    <div class="t-section">Evolución del día</div>
+    <div class="caja" style="margin-bottom:12px">
+      <div class="caja-inner">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot tl-done"></div>
+            <div class="timeline-time">08:00 hs</div>
+            <div class="timeline-text">Temperatura normal (38.5°C). Comió el 70% del alimento. Hidratación adecuada.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot tl-done"></div>
+            <div class="timeline-time">12:00 hs</div>
+            <div class="timeline-text">Administración de medicación. Respuesta positiva. Se mantiene estable y tranquilo.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot tl-active"></div>
+            <div class="timeline-time">16:00 hs · Actual</div>
+            <div class="timeline-text">En observación post-medicación. Signos vitales dentro de parámetros normales.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot tl-pending"></div>
+            <div class="timeline-time">20:00 hs · Pendiente</div>
+            <div class="timeline-text">Control nocturno y próxima dosis de medicación.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISITAS -->
+    <div class="caja caja-gradient-b4" style="margin-bottom:12px">
+      <div class="caja-inner">
+        <div class="t-section">Horario de visitas</div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">🕐</div>
+          <div><div class="hosp-info-label">Visitas familiares</div><div class="hosp-info-val">Lun–Sáb · 10:00 a 12:00 hs</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">🕐</div>
+          <div><div class="hosp-info-label">Segunda franja</div><div class="hosp-info-val">Lun–Sáb · 17:00 a 18:30 hs</div></div>
+        </div>
+        <div class="hosp-info-row">
+          <div class="hosp-info-ico">📵</div>
+          <div><div class="hosp-info-label">Domingos y feriados</div><div class="hosp-info-val">Solo urgencias · Sin visitas</div></div>
+        </div>
+        <div style="background:var(--urg-media-bg);border-left:3px solid var(--urg-media);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px;font-size:var(--fs-micro);color:var(--urg-media);font-weight:var(--fw-medium);line-height:1.55;">
+          ⚠️ Las visitas pueden ser suspendidas o acortadas según el estado del paciente. Confirmá siempre antes de venir.
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST DE INGRESO -->
+    <div class="caja" style="margin-bottom:12px">
+      <div class="caja-inner">
+        <div class="t-section">Checklist de ingreso</div>
+        <div class="checklist-item"><span class="check-ico">✅</span><span>Carnet de vacunación presentado</span></div>
+        <div class="checklist-item"><span class="check-ico">✅</span><span>Consentimiento quirúrgico firmado</span></div>
+        <div class="checklist-item"><span class="check-ico">✅</span><span>Datos del dueño/a registrados</span></div>
+        <div class="checklist-item"><span class="check-ico">✅</span><span>Medicación propia entregada al equipo</span></div>
+        <div class="checklist-item"><span class="check-ico">⬜</span><span>Objeto de confort (manta, juguete) — opcional</span></div>
+        <div class="checklist-item"><span class="check-ico">⬜</span><span>Alimento especial indicado por el dueño/a</span></div>
+      </div>
+    </div>
+
+    <!-- CTA CONTACTO DIRECTO -->
+    <button class="btn-primary" style="margin-bottom:8px" onclick="openWAMsg('Hola, quiero consultar sobre el estado de mi mascota hospitalizada.')">💬 Consultar estado por WhatsApp</button>
+    <button class="btn-soft" style="width:100%;text-align:center;margin-bottom:16px" onclick="openWAMsg('Hola, quiero consultar sobre los horarios de visita y si puedo pasar hoy.')">🕐 Confirmar visita</button>
+    <div class="powered">Powered by <b>By</b><b>Radii</b></div>
+  </div>
+
+</div><!-- /screen-app -->
+
+<!-- FOOTER -->
+<nav class="app-footer" id="app-footer" style="display:none">
+  <button class="footer-btn active" id="footer-inicio" onclick="porticoHistory=[];switchPortico('portico-dashboard');setFooter('footer-inicio')">
+    <div class="footer-icon">🏠</div><div class="footer-label">Inicio</div>
+  </button>
+  <button class="footer-btn" id="footer-contacto" onclick="openWA()">
+    <div class="footer-icon">📞</div><div class="footer-label">Contacto</div>
+  </button>
+  <button class="footer-btn" id="footer-wa" onclick="openWA()">
+    <div class="footer-icon">💬</div><div class="footer-label">WhatsApp</div>
+  </button>
+  <button class="footer-btn" id="footer-variable" onclick="switchPortico('portico-urgencias');setFooter('footer-variable')">
+    <div class="footer-icon" id="footer-variable-icon">🚨</div>
+    <div class="footer-label" id="footer-variable-label">Urgencias</div>
+  </button>
+</nav>
+
+<button class="btn-wa" id="btn-wa" style="display:none" onclick="openWA()">💬</button>
+
+<script>
+/* ════ DATOS ════ */
+const urgenciaData = {
+  alta: {
+    nivel:'alta', ico:'😰', title:'Urgencia Alta', sub:'Atención inmediata — dirígete al consultorio ahora',
+    desc:'Dificultad respiratoria, convulsiones, trauma severo (atropellamiento, caída), intoxicación, pérdida de conocimiento o sangrado abundante. Puede comprometer la vida.',
+    inst:'Mantené a la mascota inmóvil y calmada. No le des nada por la boca. Envolvéla con una manta si está en shock. Contactanos de inmediato y dirígete al consultorio.',
+    alert:'Llamanos ahora si hay pérdida de conciencia, sangrado que no cede, respiración dificultosa o convulsiones repetidas.'
+  },
+  media: {
+    nivel:'media', ico:'🤒', title:'Urgencia Media', sub:'Atención en las próximas horas',
+    desc:'Vómitos o diarrea repetidos (más de 3 veces), herida abierta sin sangrado masivo, cojera evidente, fiebre alta o dolor abdominal visible.',
+    inst:'Retirá el acceso a comida 2-4 horas y ofrecé agua en pequeñas cantidades. Si hay herida, cubrila con un paño limpio sin apretar. Reservá turno hoy.',
+    alert:'Contactá si los síntomas empeoran, aparece sangre en vómito o heces, o la mascota no puede ponerse en pie.'
+  },
+  baja: {
+    nivel:'baja', ico:'😕', title:'Molestia Leve', sub:'Monitorear y reservar turno de rutina',
+    desc:'Inapetencia leve por un día, leve decaimiento post-vacuna, rascado puntual sin lesión, o estornudos ocasionales sin secreción.',
+    inst:'Observá a tu mascota durante 24 horas. Asegurate de que tome agua. Si come aunque sea poco y sigue activa, es probable que sea pasajero.',
+    alert:'Contactá si los síntomas persisten más de 48 horas, la mascota deja de comer completamente o notás cambios en la orina.'
+  }
+};
+
+const postData = {
+  cirugia: { title:'Post-Cirugía', normal:'Letargo las primeras 24h por la anestesia. Inflamación leve en la herida y pérdida de apetito transitoria.', hacer:'Mantené la herida limpia y seca. Usá el collar isabelino. Administrá la medicación indicada puntualmente.', evitar:'No permitas que lama la herida. Evitá baños y ejercicio intenso los primeros 10 días.', llamar:'Fiebre, herida con pus, sangrado activo, vómitos repetidos o si no come pasadas las 48 horas.' },
+  vacuna: { title:'Post-Vacunación', normal:'Letargo y leve sensibilidad en el área de inyección las primeras 24h. Completamente normal.', hacer:'Dejá descansar a tu mascota. Asegurate de que tome agua. Podés ofrecer un snack favorito.', evitar:'Evitá baños ni actividad física intensa las primeras 48h. No apliques frío ni calor en la zona.', llamar:'Si aparece hinchazón notable en la zona, urticaria, vómitos, dificultad respiratoria o colapso.' },
+  despara: { title:'Post-Desparasitación', normal:'En la desparasitación interna pueden aparecer parásitos muertos en las heces los primeros 2 días. Es señal de que funcionó.', hacer:'Asegurate de que tome agua. Continúa con la dieta habitual.', evitar:'No combines con otros medicamentos sin indicación veterinaria.', llamar:'Si vomita el comprimido, tiene diarrea con sangre o signos de malestar intenso.' },
+  dental: { title:'Post-Limpieza Dental', normal:'Encías levemente sensibles hasta 48h. Puede haber un poco de sangrado al comer las primeras horas.', hacer:'Ofrecé alimentos blandos las primeras 24h. Retomá el cepillado suave a partir del día 3.', evitar:'No des huesos duros ni juguetes de mordida los primeros 3 días.', llamar:'Si hay sangrado activo, rechaza comer por más de 24h o notás algún diente flojo.' },
+  hospitalizacion: { title:'Post-Hospitalización', normal:'La mascota puede estar más quieta o desorientada los primeros días. Es normal readaptarse al hogar.', hacer:'Seguí estrictamente el plan de medicación. Agenda el control de seguimiento indicado.', evitar:'Evitá visitas masivas los primeros días. Dejá que descanse en un espacio tranquilo.', llamar:'Si rechaza la medicación, empeoran los síntomas por los que fue internada, o ante cualquier duda.' }
+};
+
+/* ════ NAVEGACIÓN ════ */
+let porticoHistory = [];
+let currentPortico = 'portico-dashboard';
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-app') {
+    document.getElementById('app-footer').style.display = 'flex';
+    document.getElementById('btn-wa').style.display = 'flex';
+  }
+  window.scrollTo(0,0);
+}
+
+function enterApp() {
+  porticoHistory = [];
+  currentPortico = 'portico-dashboard';
+  showScreen('screen-app');
+  document.querySelectorAll('.portico').forEach(p => p.classList.remove('active'));
+  document.getElementById('portico-dashboard').classList.add('active');
+  setFooter('footer-inicio');
+  updateBackBtn();
+}
+
+function switchPortico(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (id !== currentPortico) porticoHistory.push(currentPortico);
+  document.querySelectorAll('.portico').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentPortico = id;
+  updateBackBtn();
+  window.scrollTo(0,0);
+}
+
+function goBack() {
+  if (porticoHistory.length > 0) {
+    const prev = porticoHistory.pop();
+    document.querySelectorAll('.portico').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(prev);
+    if (el) el.classList.add('active');
+    currentPortico = prev;
+    updateBackBtn();
+    window.scrollTo(0,0);
+  }
+}
+
+function updateBackBtn() {
+  const btn = document.getElementById('backBtn');
+  if (btn) btn.style.display = porticoHistory.length > 0 ? 'block' : 'none';
+}
+
+/* ════ FOOTER ════ */
+function setFooter(activeId) {
+  document.querySelectorAll('.footer-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(activeId);
+  if (el) el.classList.add('active');
+}
+
+const rolFooter = {
+  titular: { icon:'🔔', label:'Alertas', portico:'portico-dashboard' },
+  secretaria: { icon:'📅', label:'Agenda', portico:'portico-turnos' },
+  derivaciones: { icon:'📨', label:'Avisos', portico:'portico-derivaciones' },
+  paciente: { icon:'🚨', label:'Urgencias', portico:'portico-urgencias' }
+};
+function setRol(rol) {
+  const r = rolFooter[rol] || rolFooter.titular;
+  document.getElementById('footer-variable-icon').textContent = r.icon;
+  document.getElementById('footer-variable-label').textContent = r.label;
+  document.getElementById('footer-variable').onclick = () => { switchPortico(r.portico); setFooter('footer-variable'); };
+}
+setRol('titular');
+
+/* ════ URGENCIAS ════ */
+function showUrgDetalle(nivel) {
+  const u = urgenciaData[nivel];
+  const ico = document.getElementById('urg-d-ico');
+  ico.textContent = u.ico;
+  ico.style.background = nivel==='alta' ? 'var(--urg-alta-bg)' : nivel==='media' ? 'var(--urg-media-bg)' : 'var(--urg-baja-bg)';
+  document.getElementById('urg-d-title').textContent = u.title;
+  document.getElementById('urg-d-sub').textContent = u.sub;
+  document.getElementById('urg-d-desc').textContent = u.desc;
+  document.getElementById('urg-d-inst').textContent = u.inst;
+  document.getElementById('urg-d-alert').textContent = '⚠️ ' + u.alert;
+  const waBtn = document.getElementById('urg-d-wa');
+  const msg = u.nivel==='alta' ? 'Tengo una urgencia con mi mascota. Necesito atención inmediata.' : 'Tengo una situación de urgencia nivel ' + u.nivel + ': ' + u.title + '. Por favor, ¿pueden orientarme?';
+  waBtn.onclick = () => openWAMsg(msg);
+  document.getElementById('urg-detalle').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function hideUrgDetalle() {
+  document.getElementById('urg-detalle').style.display = 'none';
+}
+
+/* ════ SERVICIOS ════ */
+function toggleServ(card) { card.classList.toggle('open'); }
+
+/* ════ ORIENTACIÓN ════ */
+function setOrienTab(btn, id) {
+  document.querySelectorAll('.post-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['post','higiene','faq'].forEach(k => {
+    document.getElementById('orien-'+k).style.display = k===id ? 'block' : 'none';
+  });
+}
+
+function setPostProc(btn, proc) {
+  document.querySelectorAll('[onclick*="setPostProc"]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = postData[proc];
+  document.getElementById('post-title').textContent = d.title;
+  document.getElementById('post-normal').textContent = d.normal;
+  document.getElementById('post-hacer').textContent = d.hacer;
+  document.getElementById('post-evitar').textContent = d.evitar;
+  document.getElementById('post-llamar').textContent = d.llamar;
+}
+
+/* ════ FAQ ════ */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+/* ════ TURNOS ════ */
+let motivoActual = '';
+function selectMotivo(el, motivo) {
+  el.closest('.motivo-grid').querySelectorAll('.motivo-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  motivoActual = motivo;
+}
+function selectRadioSingle(el, cls) {
+  document.querySelectorAll(cls).forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function enviarTurno() {
+  const nombre = document.querySelector('#portico-turnos input[type="text"]')?.value || '[Nombre]';
+  const msg = 'Hola, solicito turno desde la app ByRadii.\n\nDueño/a: ' + nombre + '\nMotivo: ' + (motivoActual || 'No especificado');
+  openWAMsg(msg);
+}
+
+/* ════ WHATSAPP ════ */
+function openWA() {
+  const msgs = {
+    'portico-urgencias': 'Hola, tengo una urgencia con mi mascota y necesito orientación.',
+    'portico-turnos': 'Hola, quisiera solicitar un turno en la clínica.',
+    'portico-derivaciones': 'Hola, me comunico desde la plataforma ByRadii sobre una derivación veterinaria.',
+    'portico-pacientes': 'Hola, me comunico como paciente de la red ByRadii Veterinaria.',
+    'portico-dashboard': 'Hola, me comunico desde la app ByRadii.'
+  };
+  const msg = msgs[currentPortico] || 'Hola, me comunico desde la app ByRadii.';
+  openWAMsg(msg);
+}
+function openWAMsg(msg) {
+  window.open('https://wa.me/5491100000000?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+</body>
+</html>
